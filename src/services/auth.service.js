@@ -169,40 +169,27 @@ export const verifyOtpService = async (email, otp) => {
 };
 
 // Reset Password → Verify OTP & Update
-export const resetPassword = async (email, password, confirmPassword ) => {
-  console.log(password)
-   if(password !==confirmPassword){
-    throw new Error("Password and confirmPassword isn't same");
+export const resetPassword = async (email, password, confirmPassword) => {
+  if (password !== confirmPassword) {
+    throw new Error("Password and confirm password do not match");
   }
-  console.log(password.length)
-  if(password.length<6){
-     throw new Error('password must be alteast 6 characters');
+
+  if (password.length < 6) {
+    throw new Error("Password must be at least 6 characters");
   }
+
   const user = await User.findOne({ email });
   if (!user) throw new Error("User not found");
-    if (user.disabled) throw new Error("Account has banned!");
-  const hashedPassword = await bcrypt.hash(password, 10);
-  
-  try {
-    const user = new User({ 
-      email, 
-      password: hashedPassword 
-    });
-    
-      
-  
-  await user.save();
+  if (user.disabled) throw new Error("Account has been banned!");
 
-    return {user};
-  } catch (error) {
-    if (error.code === 11000) {
-      // Handle duplicate key error
-      console.log(error)
-      throw new Error('Error');
-    }
-    throw error;
-  }
+  const hashedPassword = await bcrypt.hash(password, 10);
+
+  user.password = hashedPassword;   // ✅ update password
+  await user.save();                // ✅ save existing user
+
+  return { user };
 };
+
 
 // Google Login
 export const googleLogin = async (idToken) => {
