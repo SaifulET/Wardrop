@@ -1,6 +1,60 @@
-Wardrop / Style-Sync Fashion Platform
-Technology: Node.js, Express.js, MongoDB, Mongoose, Socket.IO, AWS S3, Cloudinary, JWT, Zod
-Architected and developed a scalable backend for a fashion-focused social platform with modules for authentication, outfit management, lookbooks, wishlists, communities, planner workflows, notifications, reporting, and admin operations.
-Built secure and optimized REST APIs with JWT-based authentication, Google/Apple social login, validation controls, duplicate-prevention logic, and role-based/admin access flows to improve reliability and protect core user operations.
-Implemented real-time and scheduled engagement features using Socket.IO and background scheduling, including personal notifications, follower activity alerts, and planner-based reminders that strengthened user interaction and retention.
-Improved performance and maintainability through MongoDB aggregation for dashboard analytics, selective population/lean query patterns, centralized service-controller architecture, and media handling integrations with AWS S3/Cloudinary for efficient content storage and delivery.
+# Wardrop / Style-Sync Fashion Platform
+
+**Tech Stack:** Node.js • Express.js • MongoDB • Mongoose • Socket.IO • AWS S3 • Cloudinary • JWT • Zod
+
+A scalable backend powering a fashion-focused social platform with features for outfit sharing, lookbooks, wishlists, communities, planners, real-time notifications, and administrative management.
+
+## ✨ Key Features
+
+- 🔐 Designed and implemented a secure authentication system with:
+  - JWT-based authentication
+  - Google & Apple social login
+  - Role-based authorization
+  - Admin access controls
+  - Request validation using Zod
+
+- 👗 Developed core fashion platform modules:
+  - Outfit management
+  - Lookbooks
+  - Wishlists
+  - Communities
+  - Planner workflows
+  - User reporting
+  - Admin operations
+
+- ⚡ Built optimized REST APIs with:
+  - Duplicate-prevention logic
+  - Input validation
+  - Modular service-controller architecture
+  - Reliable business logic
+
+- 🔔 Implemented real-time engagement features using Socket.IO:
+  - Personal notifications
+  - Follower activity alerts
+  - Instant event updates
+
+- 📅 Added scheduled background jobs for:
+  - Planner reminders
+  - User engagement notifications
+  - Automated workflow execution
+
+- 📊 Optimized backend performance through:
+  - MongoDB Aggregation Pipelines
+  - Lean queries
+  - Selective population
+  - Efficient database querying strategies
+
+- ☁️ Integrated cloud media storage with:
+  - AWS S3
+  - Cloudinary
+  - Secure image upload and delivery
+
+## 🚀 Highlights
+
+- Scalable and modular backend architecture
+- Secure authentication and authorization
+- Real-time communication with Socket.IO
+- Optimized MongoDB queries for improved performance
+- Cloud-based media management
+- Clean service-controller design for maintainability
+- Production-ready REST API architecture
